@@ -11,6 +11,8 @@ public class DontSaveEntity extends ConfigModule {
 
     public static boolean dontSavePrimedTNT = false;
     public static boolean dontSaveFallingBlock = false;
+    public static boolean dontSaveSnowballs = true;
+    public static boolean dontSaveFireworks = true;
 
     @Override
     public void onLoaded() {
@@ -20,8 +22,17 @@ public class DontSaveEntity extends ConfigModule {
                     Useful for redstone/technical servers, can prevent machines from being exploded by TNT,
                     when player disconnected caused by Internet issue.""",
                 """
-                    区块卸载时不保存掉落的方块和激活的 TNT,
-                    可以避免在玩家掉线时机器被炸毁."""));
-        dontSaveFallingBlock = globalConfig.getBoolean(basePath() + ".dont-save-falling-block", dontSaveFallingBlock);
+                    Disable save primed tnt on chunk unloads.
+                    Useful for redstone/technical servers, can prevent machines from being exploded by TNT,
+                    when player disconnected caused by Internet issue."""));
+        String fallingComment = "Disable saving falling block entities on chunk unloads.";
+        dontSaveFallingBlock = globalConfig.getBoolean(basePath() + ".dont-save-falling-block", dontSaveFallingBlock,
+            globalConfig.pickStringRegionBased(fallingComment, fallingComment));
+        String snowballComment = "Disable saving snowball entities. Patches common snowball lag machines.";
+        dontSaveSnowballs = globalConfig.getBoolean(basePath() + ".dont-save-snowballs", dontSaveSnowballs,
+            globalConfig.pickStringRegionBased(snowballComment, snowballComment));
+        String fireworkComment = "Disable saving firework entities. Patches common firework lag machines.";
+        dontSaveFireworks = globalConfig.getBoolean(basePath() + ".dont-save-fireworks", dontSaveFireworks,
+            globalConfig.pickStringRegionBased(fireworkComment, fireworkComment));
     }
 }

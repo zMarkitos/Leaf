@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zMarkitos <xdmark062@gmail.com>
+Date: Fri, 18 Dec 2026 08:00:00 -0500
+Subject: [PATCH] Add option to not save snowballs and fireworks
+
+Adds configuration options to skip saving snowball and firework rocket entities
+on chunk unload, mitigating common lag machines.
+
+License: MIT (https://opensource.org/licenses/MIT)
+
+diff --git a/net/minecraft/world/entity/projectile/FireworkRocketEntity.java b/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
+index 571da17..05250ed 100644
+--- a/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
++++ b/net/minecraft/world/entity/projectile/FireworkRocketEntity.java
+@@ -354,7 +354,7 @@ public class FireworkRocketEntity extends Projectile implements ItemSupplier {
+     // Gale start - EMC - make saving fireworks configurable
+     @Override
+     public boolean shouldBeSaved() {
+-        return this.level().galeConfig().smallOptimizations.saveFireworks && super.shouldBeSaved();
++        return this.level().galeConfig().smallOptimizations.saveFireworks && !org.dreeam.leaf.config.modules.opt.DontSaveEntity.dontSaveFireworks && super.shouldBeSaved(); // Leaf - DontSaveEntity option
+     }
+     // Gale end - EMC - make saving fireworks configurable
+ }
+diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
+index 4e9a7a8..edd6b71 100644
+--- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
++++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
+@@ -104,4 +104,10 @@ public class Snowball extends ThrowableItemProjectile {
+         }
+     }
+ 
++    // Leaf start - PMC - Don't save snowball entity
++    @Override
++    public boolean shouldBeSaved() {
++        return !org.dreeam.leaf.config.modules.opt.DontSaveEntity.dontSaveSnowballs && super.shouldBeSaved();
++    }
++    // Leaf end - PMC - Don't save snowball entity
+ }
