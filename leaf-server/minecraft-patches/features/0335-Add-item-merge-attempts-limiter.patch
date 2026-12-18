@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zMarkitos <xdmark062@gmail.com>
+Date: Fri, 18 Dec 2026 08:00:00 -0500
+Subject: [PATCH] Add item merge attempts limiter
+
+Adds a per-world, per-tick budget for item merge scans to avoid lag spikes
+caused by large item piles when many players are online.
+The budget is configurable via performance.limiter.max-item-merge-attempts-per-tick.
+
+License: MIT (https://opensource.org/licenses/MIT)
+
+diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
+index 4af419e..b8d6848 100644
+--- a/net/minecraft/world/entity/item/ItemEntity.java
++++ b/net/minecraft/world/entity/item/ItemEntity.java
+@@ -260,6 +260,11 @@ public class ItemEntity extends Entity implements TraceableEntity, net.caffeinem
+     }
+ 
+     private void mergeWithNeighbours() {
++        // Leaf start - Performance limiter for item merging
++        if (this.isMergable() && !(this.level() instanceof ServerLevel serverLevel && org.dreeam.leaf.util.ItemMergeBudget.tryAcquire(serverLevel))) {
++            return;
++        }
++        // Leaf end - Performance limiter for item merging
+         if (this.isMergable()) {
+             double radius = this.level().spigotConfig.itemMerge; // Spigot
+             for (ItemEntity entity : this.level()
