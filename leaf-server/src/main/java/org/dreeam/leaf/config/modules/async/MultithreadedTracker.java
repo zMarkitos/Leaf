@@ -13,7 +13,7 @@ public class MultithreadedTracker extends ConfigModule {
     }
 
     @Experimental
-    public static boolean enabled = false;
+    public static boolean enabled = true;
     public static int threads = 0;
     private static boolean asyncMultithreadedTrackerInitialized;
 
@@ -33,7 +33,7 @@ public class MultithreadedTracker extends ConfigModule {
         }
         asyncMultithreadedTrackerInitialized = true;
 
-        enabled = globalConfig.getBoolean(basePath() + ".enabled", false);
+        enabled = globalConfig.getBoolean(basePath() + ".enabled", enabled);
         threads = globalConfig.getInt(basePath() + ".threads", 0);
 
         if (threads <= 0) {

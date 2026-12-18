@@ -10,10 +10,10 @@ public class FastRNG extends ConfigModule {
         return ConfigCategory.PERF.basePath() + ".faster-random-generator";
     }
 
-    public static boolean enabled = false;
+    public static boolean enabled = true;
     public static boolean enableForWorldgen = false;
     public static boolean warnForSlimeChunk = true;
-    public static boolean useLegacyForSlimeChunk = false;
+    public static boolean useLegacyForSlimeChunk = true;
 
     public static boolean worldgen = false;
     public static boolean worldgenEnabled() {

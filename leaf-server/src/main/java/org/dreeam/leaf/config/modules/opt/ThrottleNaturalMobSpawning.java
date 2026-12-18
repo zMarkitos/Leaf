@@ -10,21 +10,22 @@ public class ThrottleNaturalMobSpawning extends ConfigModule {
         return ConfigCategory.PERF.basePath() + ".throttle-mob-spawning";
     }
 
-    public static boolean enabled = false;
+    public static boolean enabled = true;
     public static long[] failedAttempts;
     public static int[] spawnChance;
 
     @Override
     public void onLoaded() {
-        globalConfig.addCommentRegionBased(basePath(), """
+        String comment = """
             Skip mob spawning for chunks with repeated failures at least `min-failed`.
             Valid range for `spawn-chance` is 0.0 to 100.0.
-            Failure counter does not increment when reach spawn limits.""",
-            """
-            跳过区块中重复失败次数至少达到 `min-failed` 的生物生成.
-            `spawn-chance` 的有效范围为 0.0 到 100.0.
-            达到生成限制时, 失败计数器不会增加.""");
-        enabled = globalConfig.getBoolean(basePath() + ".enabled", enabled);
+            Failure counter does not increment when reach spawn limits.""";
+        globalConfig.addCommentRegionBased(basePath(), comment, comment);
+        String enabledComment = """
+            Skip a portion of natural mob spawning attempts for chunks that repeatedly fail to spawn.
+            Recommended for busy servers with many players.""";
+        enabled = globalConfig.getBoolean(basePath() + ".enabled", enabled,
+            globalConfig.pickStringRegionBased(enabledComment, enabledComment));
         MobCategory[] categories = NaturalSpawner.SPAWNING_CATEGORIES;
         failedAttempts = new long[categories.length];
         spawnChance = new int[categories.length];
