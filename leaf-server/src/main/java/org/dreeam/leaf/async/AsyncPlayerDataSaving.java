@@ -19,21 +19,20 @@ public class AsyncPlayerDataSaving {
 
     public static void init() {
         if (IO_POOL == null) {
+            final int threads = Math.max(1, Math.min(16, AsyncPlayerDataSave.threads));
             IO_POOL = new ThreadPoolExecutor(
-                1,
-                1,
+                threads,
+                threads,
                 0L, TimeUnit.MILLISECONDS,
                 new LinkedBlockingQueue<>(),
                 new com.google.common.util.concurrent.ThreadFactoryBuilder()
                     .setPriority(Thread.NORM_PRIORITY - 2)
+                    // Keep the legacy name so the watchdog / timeout dump matcher in PlayerDataStorage still works.
                     .setNameFormat("Leaf IO Thread")
                     .setUncaughtExceptionHandler(Util::onThreadException)
                     .build(),
                 new ThreadPoolExecutor.DiscardPolicy()
             );
-        } else {
-            // Temp no-op
-            //throw new IllegalStateException();
         }
     }
 
